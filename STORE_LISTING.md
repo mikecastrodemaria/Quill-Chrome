@@ -50,7 +50,7 @@ Quill is an AI chat assistant in the side panel that can answer questions about 
 | `sidePanel` | The whole user interface (chat) is displayed in Chrome's side panel. |
 | `storage` | Stores the user's settings, API keys, custom prompts and conversation history locally. History is opt-in and can be deleted in the settings. |
 | `tabs` | Shows the title, URL and favicon of the active tab in the panel and updates them when the user switches tabs. |
-| `activeTab` | Reads the current page only after a user action (quick action button or context-menu entry). |
+| `activeTab` | Reads the current page, or captures its visible area when the user clicks the screenshot button, only after a user action. |
 | `scripting` | Injects a text-extraction function into the active page when the user asks a question about it. |
 | `contextMenus` | Adds "Quill: summarize this page" and "explain / translate the selection" to the right-click menu. |
 | Host permissions (`api.anthropic.com`, `api.openai.com`, `*.ai.cloud.ovh.net`, `localhost`, `127.0.0.1`) | Sends the user's chat requests to the AI provider they chose (Anthropic, OpenAI, OVHcloud AI Endpoints) or to their local Ollama server. |
@@ -67,7 +67,7 @@ No, I am not using remote code.
 **Data usage** — check:
 
 - ☑ **Authentication information** — the user's API keys, stored locally and sent only to the matching provider
-- ☑ **Website content** — page text, sent to the chosen provider when the user turns on "Page" or runs an action
+- ☑ **Website content** — page text, or a screenshot the user explicitly attaches, sent to the chosen provider when the user turns on "Page", runs an action or sends the screenshot
 - ☑ **Web history** — the URL and title of the page in that same request
 
 Leave everything else unchecked. Then certify the three statements:
