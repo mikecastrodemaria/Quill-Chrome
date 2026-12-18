@@ -13,7 +13,7 @@ Full specification: [SPECIFICATION.md](SPECIFICATION.md). Firefox version: [Quil
 ## v0.1 features
 
 - Side panel opened from the Quill icon or `Alt+Q`
-- Multi-turn chat, Markdown rendering, Copy button, local conversation history with search and Markdown export (can be turned off)
+- Multi-turn chat, Markdown rendering, Copy button, Markdown export, optional local conversation history with search (off by default)
 - Providers: **Anthropic (Claude)**, **OpenAI**, **OVHcloud AI Endpoints**, **Ollama** (local), plus any **custom OpenAI-compatible endpoint** (OpenRouter, Mistral, Groq, LM Studio, vLLM...), switchable from the panel header
 - "Current page" card (favicon, title, URL) following the active tab
 - **Page** toggle: attaches the page title, URL and text to your message (once per page)
