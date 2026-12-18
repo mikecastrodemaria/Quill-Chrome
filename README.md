@@ -10,7 +10,7 @@ Full specification: [SPECIFICATION.md](SPECIFICATION.md). Firefox version: [Quil
 |---|---|
 | ![Explain the selected text](screenshots/2-explain-selection.png) | ![Options page](screenshots/3-options.png) |
 
-## v0.1 features
+## Features (v0.2)
 
 - Side panel opened from the Quill icon or `Alt+Q`
 - Multi-turn chat, Markdown rendering, Copy button, Markdown export, optional local conversation history with search (off by default)
