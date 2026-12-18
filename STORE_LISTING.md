@@ -114,10 +114,10 @@ No account is needed. Open the extension options, enable "OVHcloud AI Endpoints"
 Optional checks: the camera button next to the message box attaches a screenshot of the visible page (needs a vision-capable model to be answered). Typing "/" in the message box lists the commands. The clock button opens the history, which is off until the user turns it on.
 ```
 
-## 5. Release notes (0.2.0)
+## 5. Release notes (0.2.1)
 
 ```
-0.2.0: custom OpenAI-compatible endpoint (OpenRouter, Mistral, Groq, LM Studio...), your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
+0.2.1: custom OpenAI-compatible endpoint (OpenRouter, Mistral, Groq, LM Studio...), your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
 ```
 
 Previous (0.1.1): first release, AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
