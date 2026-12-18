@@ -98,11 +98,13 @@ https://github.com/mikecastrodemaria/Quill-Chrome/blob/main/PRIVACY.md
 No account is needed. Open the extension options, enable "OVHcloud AI Endpoints" (works without an API key, anonymous rate-limited tier) and set it as the active provider. Click the Quill toolbar icon to open the side panel, open any article and click "Summarize".
 ```
 
-## 5. Release notes (0.1.1)
+## 5. Release notes (0.2.0)
 
 ```
-First release: AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
+0.2.0: custom OpenAI-compatible endpoint (OpenRouter, Mistral, Groq, LM Studio...), your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
 ```
+
+Previous (0.1.1): first release, AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
 
 ## 6. Images
 
