@@ -48,7 +48,7 @@ Quill is an AI chat assistant in the side panel that can answer questions about 
 | Permission | Justification to paste |
 |---|---|
 | `sidePanel` | The whole user interface (chat) is displayed in Chrome's side panel. |
-| `storage` | Stores the user's settings and API keys locally, and the current conversation for the browser session. |
+| `storage` | Stores the user's settings, API keys, custom prompts and conversation history locally. History can be turned off or deleted in the settings. |
 | `tabs` | Shows the title, URL and favicon of the active tab in the panel and updates them when the user switches tabs. |
 | `activeTab` | Reads the current page only after a user action (quick action button or context-menu entry). |
 | `scripting` | Injects a text-extraction function into the active page when the user asks a question about it. |
