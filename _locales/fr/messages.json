@@ -3,7 +3,7 @@
     "message": "Quill - panneau IA"
   },
   "extensionDescription": {
-    "message": "Discutez avec Claude, OpenAI, OVHcloud, Ollama ou toute API compatible OpenAI dans un panneau latéral, et interrogez la page lue."
+    "message": "Posez des questions sur la page que vous lisez, dans le panneau latéral : résumer, traduire, expliquer, avec l'IA de votre choix."
   },
   "actionTitle": {
     "message": "Ouvrir Quill"
