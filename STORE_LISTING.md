@@ -14,18 +14,52 @@ Texts and answers for submitting Quill-Chrome on the [Chrome Web Store Developer
 
 **Summary** — comes from the manifest (`extensionDescription`, max 132 characters).
 
-**Description**
+**Description** — typed by hand in the dashboard: it does not come from the package
 
 ```
-Quill brings an AI assistant to Chrome's side panel, next to the page you are reading.
+Quill lets you ask questions about the page you are reading, from Chrome's side panel. Summarize an article, pull out the key points or ask a follow-up question without switching tabs.
 
-• Chat with your choice of provider: Anthropic (Claude), OpenAI, OVHcloud AI Endpoints (EU hosting, free anonymous tier) or Ollama (100% local).
-• Turn on "Page" to ask questions about the current page: its title, URL and text are sent with your message.
-• One-click actions: Summarize, Key points, Translate, Explain selection.
-• Right-click menu: summarize the page, explain or translate the selected text.
-• Bring your own API key. Requests go directly from your browser to the provider you chose: no Quill server, no tracking.
+WORK WITH THE PAGE
+• Turn on "Page" to include the current page in your question. Menus, footers and cookie banners are left out, and you see the estimated size before sending.
+• One-click actions: summarize, key points, translate, explain the selection.
+• Right-click selected text to explain or translate it.
+• Attach a screenshot of the page, or of one area, when your model can read images.
 
-Also works in Edge, Brave, Opera and Vivaldi. Sister project of Quill for Thunderbird and Quill for Firefox.
+MAKE IT YOURS
+• Write your own prompts: each one becomes a button and a /command in the message box.
+• Optional history, off by default: reopen, search and delete past conversations.
+• Export any conversation to Markdown.
+
+YOU CHOOSE THE AI PROVIDER
+• Quill works with your own API key, or with a model running on your computer. The options page lists the supported services and accepts a custom endpoint.
+• There is no Quill account and no Quill server. When you include a page, a selection or a screenshot in a request, Quill sends that content to the provider you configured, and nowhere else.
+• API keys, prompts and history stay in your browser. Screenshots are never written to the history.
+
+Interface in English and French.
+```
+
+**Description (French)** — select "French – fr" in the language menu, then paste:
+
+```
+Quill vous permet de poser des questions sur la page que vous lisez, depuis le panneau latéral de Chrome. Résumez un article, extrayez les points clés ou posez une question de suivi sans changer d'onglet.
+
+TRAVAILLEZ AVEC LA PAGE
+• Activez « Page » pour joindre la page courante à votre question. Menus, pieds de page et bandeaux cookies sont écartés, et vous voyez la taille estimée avant l'envoi.
+• Actions en un clic : résumer, points clés, traduire, expliquer la sélection.
+• Clic droit sur un texte sélectionné pour l'expliquer ou le traduire.
+• Joignez une capture de la page, ou d'une seule zone, si votre modèle sait lire les images.
+
+ADAPTEZ-LE À VOTRE USAGE
+• Écrivez vos propres prompts : chacun devient un bouton et une /commande dans la zone de saisie.
+• Historique optionnel, désactivé par défaut : rouvrez, recherchez et supprimez vos conversations.
+• Exportez n'importe quelle conversation en Markdown.
+
+VOUS CHOISISSEZ LE FOURNISSEUR D'IA
+• Quill fonctionne avec votre propre clé API, ou avec un modèle qui tourne sur votre ordinateur. La page d'options liste les services pris en charge et accepte un endpoint personnalisé.
+• Il n'y a ni compte Quill ni serveur Quill. Quand vous joignez une page, une sélection ou une capture à une requête, Quill envoie ce contenu au fournisseur que vous avez configuré, et nulle part ailleurs.
+• Clés API, prompts et historique restent dans votre navigateur. Les captures d'écran ne sont jamais écrites dans l'historique.
+
+Interface en français et en anglais.
 ```
 
 | Field | Value |
@@ -40,7 +74,7 @@ Also works in Edge, Brave, Opera and Vivaldi. Sister project of Quill for Thunde
 **Single purpose**
 
 ```
-Quill is an AI chat assistant in the side panel that can answer questions about the page the user is currently reading, using the AI provider the user configured.
+Quill is an AI chat assistant in the side panel that can answer questions about the page the user is currently reading (its text, or a screenshot the user attaches), using the AI provider the user configured.
 ```
 
 **Permission justifications**
@@ -48,13 +82,13 @@ Quill is an AI chat assistant in the side panel that can answer questions about 
 | Permission | Justification to paste |
 |---|---|
 | `sidePanel` | The whole user interface (chat) is displayed in Chrome's side panel. |
-| `storage` | Stores the user's settings and API keys locally, and the current conversation for the browser session. |
+| `storage` | Stores the user's settings, API keys, custom prompts and conversation history locally. History is opt-in and can be deleted in the settings. |
 | `tabs` | Shows the title, URL and favicon of the active tab in the panel and updates them when the user switches tabs. |
-| `activeTab` | Reads the current page only after a user action (quick action button or context-menu entry). |
-| `scripting` | Injects a text-extraction function into the active page when the user asks a question about it. |
+| `activeTab` | Reads the current page, or captures its visible area when the user clicks the screenshot button, only after a user action. |
+| `scripting` | Injects a read-only text-extraction function into the active page when the user asks a question about it. It does not modify the page. |
 | `contextMenus` | Adds "Quill: summarize this page" and "explain / translate the selection" to the right-click menu. |
 | Host permissions (`api.anthropic.com`, `api.openai.com`, `*.ai.cloud.ovh.net`, `localhost`, `127.0.0.1`) | Sends the user's chat requests to the AI provider they chose (Anthropic, OpenAI, OVHcloud AI Endpoints) or to their local Ollama server. |
-| Optional host permission `<all_urls>` | Requested only when the user first asks about a page, so the page text can be read; the user can refuse or revoke it at any time. |
+| Optional host permission `<all_urls>` | Declared as optional and never granted at install. Requested in full only when the user first asks about a page or attaches a screenshot, so the page can be read; and for a single host when the user enters the URL of their own OpenAI-compatible endpoint. The user can refuse or revoke it at any time. |
 
 **Remote code**
 
@@ -67,7 +101,7 @@ No, I am not using remote code.
 **Data usage** — check:
 
 - ☑ **Authentication information** — the user's API keys, stored locally and sent only to the matching provider
-- ☑ **Website content** — page text, sent to the chosen provider when the user turns on "Page" or runs an action
+- ☑ **Website content** — page text, or a screenshot the user explicitly attaches, sent to the chosen provider when the user turns on "Page", runs an action or sends the screenshot
 - ☑ **Web history** — the URL and title of the page in that same request
 
 Leave everything else unchecked. Then certify the three statements:
@@ -96,20 +130,24 @@ https://github.com/mikecastrodemaria/Quill-Chrome/blob/main/PRIVACY.md
 
 ```
 No account is needed. Open the extension options, enable "OVHcloud AI Endpoints" (works without an API key, anonymous rate-limited tier) and set it as the active provider. Click the Quill toolbar icon to open the side panel, open any article and click "Summarize".
+
+Optional checks: the camera button next to the message box attaches a screenshot of the visible page (needs a vision-capable model to be answered). Typing "/" in the message box lists the commands. The clock button opens the history, which is off until the user turns it on.
 ```
 
-## 5. Release notes (0.1.1)
+## 5. Release notes (0.2.2)
 
 ```
-First release: AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
+0.2.2: custom OpenAI-compatible endpoint, your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
 ```
+
+Previous (0.1.1): first release, AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
 
 ## 6. Images
 
 | Asset | Size | Required | Status |
 |---|---|---|---|
 | Store icon | 128×128 PNG (96×96 artwork + transparent padding) | yes | ✅ `store/store-icon-128.png` (redrawn by `store/draw_icon.py`) |
-| Screenshots | 1280×800 or 640×400, 1 to 5 | at least 1 | ✅ `screenshots/1-summarize.png`, `2-explain-selection.png`, `3-options.png` (24-bit, no alpha) |
+| Screenshots | 1280×800 or 640×400, 1 to 5 | at least 1 | ✅ `screenshots/1-summarize.png`, `2-screenshot.png`, `3-commands.png`, `4-history.png`, `5-options.png` (1280×800, 0.2 interface) |
 | Small promo tile | 440×280 | yes | ✅ `store/promo-tile-440x280.png` (`store/draw_tile.py`) |
 | Marquee promo tile | 1400×560 | no | ✅ `store/marquee-1400x560.png` (`store/draw_marquee.py`) |
 
