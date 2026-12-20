@@ -21,6 +21,7 @@ Quill lets you ask questions about the page you are reading, from Chrome's side 
 
 WORK WITH THE PAGE
 • Turn on "Page" to include the current page in your question. Menus, footers and cookie banners are left out, and you see the estimated size before sending.
+• "Pages" lets you tick several open tabs and ask one question about all of them. One click selects the whole tab group, and "Summarize" then compares the pages.
 • One-click actions: summarize, key points, translate, explain the selection.
 • Right-click selected text to explain or translate it.
 • Attach a screenshot of the page, or of one area, when your model can read images.
@@ -46,6 +47,7 @@ Quill vous permet de poser des questions sur la page que vous lisez, depuis le p
 
 TRAVAILLEZ AVEC LA PAGE
 • Activez « Page » pour joindre la page courante à votre question. Menus, pieds de page et bandeaux cookies sont écartés, et vous voyez la taille estimée avant l'envoi.
+• « Pages » permet de cocher plusieurs onglets ouverts et de poser une seule question sur l'ensemble. Un clic sélectionne tout le groupe d'onglets, et « Résumer » compare alors les pages.
 • Actions en un clic : résumer, points clés, traduire, expliquer la sélection.
 • Clic droit sur un texte sélectionné pour l'expliquer ou le traduire.
 • Joignez une capture de la page, ou d'une seule zone, si votre modèle sait lire les images.
@@ -85,12 +87,12 @@ Quill is an AI chat assistant in the side panel that can answer questions about 
 |---|---|
 | `sidePanel` | The whole user interface (chat) is displayed in Chrome's side panel. |
 | `storage` | Stores the user's settings, API keys, custom prompts and conversation history locally. History is opt-in and can be deleted in the settings. |
-| `tabs` | Shows the title, URL and favicon of the active tab in the panel and updates them when the user switches tabs. |
+| `tabs` | Shows the title, URL and favicon of the active tab in the panel and updates them when the user switches tabs. Also lists the tabs of the current window when the user opens the "Pages" list to choose which ones to include in a question. |
 | `activeTab` | Reads the current page, or captures its visible area when the user clicks the screenshot button, only after a user action. |
 | `scripting` | Injects a read-only text-extraction function into the active page when the user asks a question about it. It does not modify the page. |
 | `contextMenus` | Adds "Quill: summarize this page", "explain / translate the selection", "describe this image" and the custom prompts the user chose to show to the right-click menu. |
 | Host permissions (`api.anthropic.com`, `api.openai.com`, `*.ai.cloud.ovh.net`, `localhost`, `127.0.0.1`) | Sends the user's chat requests to the AI provider they chose (Anthropic, OpenAI, OVHcloud AI Endpoints) or to their local Ollama server. |
-| Optional host permission `<all_urls>` | Declared as optional and never granted at install. Requested in full only when the user first asks about a page or attaches a screenshot, so the page can be read; and for a single host when the user enters the URL of their own OpenAI-compatible endpoint. The user can refuse or revoke it at any time. |
+| Optional host permission `<all_urls>` | Declared as optional and never granted at install. Requested in full only when the user first asks about a page, ticks several tabs in the "Pages" list or attaches a screenshot, so the pages they chose can be read; and for a single host when the user enters the URL of their own OpenAI-compatible endpoint. The user can refuse or revoke it at any time. |
 
 **Remote code**
 
@@ -133,13 +135,13 @@ https://github.com/mikecastrodemaria/Quill-Chrome/blob/main/PRIVACY.md
 ```
 No account is needed. Open the extension options, enable "OVHcloud AI Endpoints" (works without an API key, anonymous rate-limited tier) and set it as the active provider. Click the Quill toolbar icon to open the side panel, open any article and click "Summarize".
 
-Optional checks: the camera button next to the message box attaches a screenshot of the visible page (needs a vision-capable model to be answered). The "Images" button sends the main pictures of the page to the model. Typing "/" in the message box lists the commands. The clock button opens the history, which is off until the user turns it on.
+Optional checks: the camera button next to the message box attaches a screenshot of the visible page (needs a vision-capable model to be answered). The "Images" button sends the main pictures of the page to the model. The "Pages" button lists the tabs of the window: tick two or three, close the list and click "Summarize" to get a comparison. Typing "/" in the message box lists the commands. The clock button opens the history, which is off until the user turns it on.
 ```
 
-## 5. Release notes (0.2.4)
+## 5. Release notes (0.3.2)
 
 ```
-0.2.4: your own prompts can receive the page images and appear in the right-click menu, "Images" button and right-click entry to describe the pictures of a page, custom OpenAI-compatible endpoint, your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
+0.3.2: "Pages" button to ask one question about several open tabs at once (up to 10, each read only when you tick it), with one click to select the tab group of the current page; Summarize and Key points compare the ticked pages and your own prompts can receive them, your own prompts can receive the page images and appear in the right-click menu, "Images" button and right-click entry to describe the pictures of a page, custom OpenAI-compatible endpoint, your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
 ```
 
 Previous (0.1.1): first release, AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
