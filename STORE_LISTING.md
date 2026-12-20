@@ -151,7 +151,7 @@ Previous (0.1.1): first release, AI chat in the side panel with 4 providers, cur
 | Asset | Size | Required | Status |
 |---|---|---|---|
 | Store icon | 128×128 PNG (96×96 artwork + transparent padding) | yes | ✅ `store/store-icon-128.png` (redrawn by `store/draw_icon.py`) |
-| Screenshots | 1280×800 or 640×400, 1 to 5 | at least 1 | ✅ `screenshots/1-summarize.png`, `2-screenshot.png`, `3-commands.png`, `4-history.png`, `5-options.png` (1280×800, 0.2 interface) |
+| Screenshots | 1280×800 or 640×400, 1 to 5 | at least 1 | ✅ upload the first five of `screenshots/`: `1-summarize.png`, `2-pages.png`, `3-compare.png`, `4-screenshot.png`, `5-commands.png`. `6-history.png` and `7-options.png` are kept for the README (1280×800, 0.3 interface) |
 | Small promo tile | 440×280 | yes | ✅ `store/promo-tile-440x280.png` (`store/draw_tile.py`) |
 | Marquee promo tile | 1400×560 | no | ✅ `store/marquee-1400x560.png` (`store/draw_marquee.py`) |
 
