@@ -27,7 +27,7 @@ WORK WITH THE PAGE
 • "Images" sends the main pictures of the page to your model for a description. Right-click any picture to describe just that one.
 
 MAKE IT YOURS
-• Write your own prompts: each one becomes a button and a /command in the message box.
+• Write your own prompts: each one becomes a button and a /command in the message box. A prompt can also receive the page images and appear in the right-click menu.
 • Optional history, off by default: reopen, search and delete past conversations.
 • Export any conversation to Markdown.
 
@@ -52,7 +52,7 @@ TRAVAILLEZ AVEC LA PAGE
 • « Images » envoie les principales images de la page à votre modèle pour les décrire. Clic droit sur une image pour ne décrire que celle-là.
 
 ADAPTEZ-LE À VOTRE USAGE
-• Écrivez vos propres prompts : chacun devient un bouton et une /commande dans la zone de saisie.
+• Écrivez vos propres prompts : chacun devient un bouton et une /commande dans la zone de saisie. Un prompt peut aussi recevoir les images de la page et apparaître dans le menu du clic droit.
 • Historique optionnel, désactivé par défaut : rouvrez, recherchez et supprimez vos conversations.
 • Exportez n'importe quelle conversation en Markdown.
 
@@ -88,7 +88,7 @@ Quill is an AI chat assistant in the side panel that can answer questions about 
 | `tabs` | Shows the title, URL and favicon of the active tab in the panel and updates them when the user switches tabs. |
 | `activeTab` | Reads the current page, or captures its visible area when the user clicks the screenshot button, only after a user action. |
 | `scripting` | Injects a read-only text-extraction function into the active page when the user asks a question about it. It does not modify the page. |
-| `contextMenus` | Adds "Quill: summarize this page" and "explain / translate the selection" to the right-click menu. |
+| `contextMenus` | Adds "Quill: summarize this page", "explain / translate the selection", "describe this image" and the custom prompts the user chose to show to the right-click menu. |
 | Host permissions (`api.anthropic.com`, `api.openai.com`, `*.ai.cloud.ovh.net`, `localhost`, `127.0.0.1`) | Sends the user's chat requests to the AI provider they chose (Anthropic, OpenAI, OVHcloud AI Endpoints) or to their local Ollama server. |
 | Optional host permission `<all_urls>` | Declared as optional and never granted at install. Requested in full only when the user first asks about a page or attaches a screenshot, so the page can be read; and for a single host when the user enters the URL of their own OpenAI-compatible endpoint. The user can refuse or revoke it at any time. |
 
@@ -136,10 +136,10 @@ No account is needed. Open the extension options, enable "OVHcloud AI Endpoints"
 Optional checks: the camera button next to the message box attaches a screenshot of the visible page (needs a vision-capable model to be answered). The "Images" button sends the main pictures of the page to the model. Typing "/" in the message box lists the commands. The clock button opens the history, which is off until the user turns it on.
 ```
 
-## 5. Release notes (0.2.3)
+## 5. Release notes (0.2.4)
 
 ```
-0.2.3: "Images" button and right-click entry to describe the pictures of a page, custom OpenAI-compatible endpoint, your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
+0.2.4: your own prompts can receive the page images and appear in the right-click menu, "Images" button and right-click entry to describe the pictures of a page, custom OpenAI-compatible endpoint, your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
 ```
 
 Previous (0.1.1): first release, AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
