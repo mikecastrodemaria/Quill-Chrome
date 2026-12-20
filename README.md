@@ -52,7 +52,11 @@ Full specification: [SPECIFICATION.md](SPECIFICATION.md). Firefox version: [Quil
 
 - API keys, endpoint URLs, live model lists, connection test, language, answer and page size limits, custom prompts, history on/off and clearing
 
-## Install / test (developer mode)
+## Install
+
+From the Chrome Web Store: [Quill - AI side panel](https://chromewebstore.google.com/detail/quill-ai-side-panel/gdnfbadfaeddklamgdckpomkbgikcekj).
+
+## Install from source / test (developer mode)
 
 1. Clone the repository:
    ```powershell
