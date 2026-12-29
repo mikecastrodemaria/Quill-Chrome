@@ -146,13 +146,13 @@ Optional checks: the camera button next to the message box attaches a screenshot
 ## 5. Release notes (0.4.3)
 
 ```
-0.4.3: when Ollama blocks browser extensions or asks you to sign in, Quill now says so and shows what to do, step by step, with the command to copy. "Test connection" detects the block too.
+0.4.3: when Ollama blocks browser extensions or asks you to sign in, Quill now says so and shows what to do, step by step, with the command to copy. "Test connection" detects the block too. Your own prompts can now be exported to a file and imported again, in Chrome or Firefox. So can your settings, with your API keys only if you ask for them.
 ```
 
 French:
 
 ```
-0.4.3 : quand Ollama bloque les extensions ou demande une connexion, Quill le dit et montre quoi faire, étape par étape, avec la commande à copier. « Tester la connexion » détecte aussi ce blocage.
+0.4.3 : quand Ollama bloque les extensions ou demande une connexion, Quill le dit et montre quoi faire, étape par étape, avec la commande à copier. « Tester la connexion » détecte aussi ce blocage. Vos prompts personnalisés peuvent être exportés dans un fichier puis importés, dans Chrome ou Firefox. Vos réglages aussi, avec vos clés API uniquement si vous le demandez.
 ```
 
 Earlier versions, one line each:

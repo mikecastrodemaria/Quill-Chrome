@@ -1,8 +1,10 @@
-// Quill Chrome - step by step help shown under the errors the user can fix alone.
+// Quill - step by step help shown under the errors the user can fix alone.
 
 import { t } from './i18n.js';
 
-const ORIGINS = "chrome-extension://*";
+// Both browsers at once: the command replaces the current value, so allowing only
+// this one would cut Quill off in the other.
+const ORIGINS = "chrome-extension://*,moz-extension://*";
 
 // The command depends on how Ollama is started on each system.
 const ORIGIN_COMMANDS = {

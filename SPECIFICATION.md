@@ -192,6 +192,7 @@ Quill-Chrome/
 │   ├── page.js              Reads the active tab (scripting.executeScript)
 │   ├── markdown.js          Safe Markdown renderer
 │   ├── help.js              Step by step help shown under some errors
+│   ├── backup.js            Settings file: export, checked import
 │   └── i18n.js              FR / EN strings
 ├── sidepanel/               Side panel UI (chat + context)
 ├── options/                 Settings page
