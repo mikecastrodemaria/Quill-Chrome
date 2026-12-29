@@ -32,6 +32,7 @@ MAKE IT YOURS
 • Optional history, off by default: reopen, search and delete past conversations.
 • Export any conversation to Markdown.
 • Keep several models at hand: tick them in the options and switch from the menu at the top.
+• Agent mode, off by default: let the model read your tabs by itself and click, type or open pages for you. Every action is shown first and waits for your approval; password and payment fields are never filled.
 
 YOU CHOOSE THE AI PROVIDER
 • Quill works with your own API key, or with a model running on your computer. The options page lists the supported services and accepts a custom endpoint.
@@ -59,6 +60,7 @@ ADAPTEZ-LE À VOTRE USAGE
 • Historique optionnel, désactivé par défaut : rouvrez, recherchez et supprimez vos conversations.
 • Exportez n'importe quelle conversation en Markdown.
 • Gardez plusieurs modèles sous la main : cochez-les dans les options et basculez depuis le menu du haut.
+• Mode agent, désactivé par défaut : laissez le modèle lire vos onglets par lui-même et cliquer, saisir ou ouvrir des pages à votre place. Chaque action vous est montrée avant et attend votre accord ; les champs de mot de passe et de paiement ne sont jamais remplis.
 
 VOUS CHOISISSEZ LE FOURNISSEUR D'IA
 • Quill fonctionne avec votre propre clé API, ou avec un modèle qui tourne sur votre ordinateur. La page d'options liste les services pris en charge et accepte un endpoint personnalisé.
@@ -91,7 +93,8 @@ Quill is an AI chat assistant in the side panel that can answer questions about 
 | `storage` | Stores the user's settings, API keys, custom prompts and conversation history locally. History is opt-in and can be deleted in the settings. |
 | `tabs` | Shows the title, URL and favicon of the active tab in the panel and updates them when the user switches tabs. Also lists the tabs of the current window when the user opens the "Pages" list to choose which ones to include in a question. |
 | `activeTab` | Reads the current page, or captures its visible area when the user clicks the screenshot button, only after a user action. |
-| `scripting` | Injects a read-only text-extraction function into the active page when the user asks a question about it. It does not modify the page. |
+| `scripting` | Injects a read-only text-extraction function into the active page when the user asks a question about it. It does not modify the page. In agent mode, which the user turns on in the options, it also runs the action the user approved in the page (a click, a text entry, a choice in a list) and outlines the element concerned while the user decides; the outline is removed afterwards. |
+| `tabGroups` | Names and colours the "Quill" tab group in which agent mode gathers the tabs it opens, so the user sees at a glance where it works. No other group is read or changed. |
 | `contextMenus` | Adds "Quill: summarize this page", "explain / translate the selection", "describe this image" and the custom prompts the user chose to show to the right-click menu. |
 | Host permissions (`api.anthropic.com`, `api.openai.com`, `*.ai.cloud.ovh.net`, `localhost`, `127.0.0.1`) | Sends the user's chat requests to the AI provider they chose (Anthropic, OpenAI, OVHcloud AI Endpoints) or to their local Ollama server. |
 | Optional host permission `<all_urls>` | Declared as optional and never granted at install. Requested in full only when the user first asks about a page, ticks several tabs in the "Pages" list or attaches a screenshot, so the pages they chose can be read; and for a single host when the user enters the URL of their own OpenAI-compatible endpoint. The user can refuse or revoke it at any time. |
@@ -137,23 +140,24 @@ https://github.com/mikecastrodemaria/Quill-Chrome/blob/main/PRIVACY.md
 ```
 No account is needed. Open the extension options, enable "OVHcloud AI Endpoints" (works without an API key, anonymous rate-limited tier) and set it as the active provider. Click the Quill toolbar icon to open the side panel, open any article and click "Summarize".
 
-Optional checks: the camera button next to the message box attaches a screenshot of the visible page (needs a vision-capable model to be answered). The "Images" button sends the main pictures of the page to the model. The "Pages" button lists the tabs of the window: tick two or three, close the list and click "Summarize" to get a comparison. Typing "/" in the message box lists the commands. The clock button opens the history, which is off until the user turns it on.
+Optional checks: the camera button next to the message box attaches a screenshot of the visible page (needs a vision-capable model to be answered). The "Images" button sends the main pictures of the page to the model. The "Pages" button lists the tabs of the window: tick two or three, close the list and click "Summarize" to get a comparison. Typing "/" in the message box lists the commands. The clock button opens the history, which is off until the user turns it on. Agent mode is off by default: in the options, tick "Show the Agent switch", then turn "Agent" on above the message box. Ask "add this product to the cart" on a shop page: the model lists the page elements, then a question in the side panel names the button, which is outlined in the page, and nothing is clicked until "Allow" is chosen. It needs a model that supports tool calls.
 ```
 
-## 5. Release notes (0.3.4)
+## 5. Release notes (0.4.2)
 
 ```
-0.3.4: keep several models at hand. Tick them in the options, then switch model in one click from the menu at the top, without leaving the conversation.
+0.4.2: agent mode, off by default. Turn it on in the options and the model can read your tabs by itself, then click, type, choose in a list or open pages for you. Every action is shown first, with the element outlined in the page, and waits for your approval. Password and payment fields are never filled.
 ```
 
 French:
 
 ```
-0.3.4 : gardez plusieurs modèles sous la main. Cochez-les dans les options, puis changez de modèle en un clic depuis le menu du haut, sans quitter la conversation.
+0.4.2 : mode agent, désactivé par défaut. Activez-le dans les options et le modèle peut lire vos onglets par lui-même, puis cliquer, saisir, choisir dans une liste ou ouvrir des pages à votre place. Chaque action vous est montrée avant, avec l'élément encadré dans la page, et attend votre accord. Les champs de mot de passe et de paiement ne sont jamais remplis.
 ```
 
 Earlier versions, one line each:
 
+- 0.3.4: several models per provider in the menu at the top, to switch model in one click.
 - 0.3.2: "Pages" button to ask one question about several open tabs at once (up to 10, each read only when you tick it), with one click to select the tab group of the current page.
 - 0.2.4: your own prompts can receive the page images and appear in the right-click menu.
 - 0.2.3: "Images" button and right-click entry to describe the pictures of a page.
