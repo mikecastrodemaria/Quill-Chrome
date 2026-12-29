@@ -165,7 +165,7 @@ Priorities: **P0** = v0.1 (MVP), **P1** = v0.2–v0.5, **P2** = v1.0+.
 ### 5.3 Compatibility
 
 - **NF-20** Chrome ≥ 116 (`sidePanel.open` API), Edge and other recent Chromium browsers.
-- **NF-21** Ollama requires `OLLAMA_ORIGINS=chrome-extension://*` (documented).
+- **NF-21** Ollama requires `OLLAMA_ORIGINS=chrome-extension://*`. When it blocks the extension, the panel and "Test connection" say so and show the steps for the user's system.
 
 ### 5.4 Accessibility / UX
 
@@ -191,6 +191,7 @@ Quill-Chrome/
 │   ├── API.js               Anthropic / OpenAI / OVHcloud / Ollama calls
 │   ├── page.js              Reads the active tab (scripting.executeScript)
 │   ├── markdown.js          Safe Markdown renderer
+│   ├── help.js              Step by step help shown under some errors
 │   └── i18n.js              FR / EN strings
 ├── sidepanel/               Side panel UI (chat + context)
 ├── options/                 Settings page

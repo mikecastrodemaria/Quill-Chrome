@@ -101,11 +101,16 @@ After editing the code, click the ↻ **reload** button on the Quill card in `ch
 
 ### Ollama
 
-Ollama rejects requests from extensions by default. Start it with:
+Ollama needs no API key, but it rejects requests from extensions by default. When that happens, Quill shows the steps for your system, both in the panel and with **Test connection** in the options. On Windows:
 
-```powershell
-$env:OLLAMA_ORIGINS = "chrome-extension://*"; ollama serve
-```
+1. Run this in PowerShell (it replaces any value `OLLAMA_ORIGINS` already has):
+
+   ```powershell
+   setx OLLAMA_ORIGINS "chrome-extension://*"
+   ```
+
+2. Right click the Ollama icon near the clock, choose **Quit Ollama**, then start it again from the Start menu.
+3. Try again in Quill.
 
 ## Page access
 
@@ -131,6 +136,7 @@ Quill-Chrome/
 │   ├── images.js        main images of a page, resized for vision models
 │   ├── store.js         custom prompts and conversation history (local storage)
 │   ├── markdown.js      safe Markdown renderer
+│   ├── help.js          step by step help shown under some errors
 │   └── i18n.js          FR / EN strings
 ├── sidepanel/           side panel
 ├── options/             options page

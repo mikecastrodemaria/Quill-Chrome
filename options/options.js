@@ -4,6 +4,7 @@ import '../core/compat.js';
 import { fetchProviderModels, testProvider } from '../core/API.js';
 import { PROVIDERS, PROVIDER_IDS, loadProviderState, menuModels, setActiveProvider } from '../core/providers.js';
 import { getLanguage, t, applyI18n, formatError, LANGUAGES } from '../core/i18n.js';
+import { renderHelp } from '../core/help.js';
 import { newId, loadPrompts, savePrompts, normalizeTrigger, RESERVED_TRIGGERS,
     isHistoryOn, loadIndex, clearHistory } from '../core/store.js';
 
@@ -217,10 +218,14 @@ const renderProvider = (id) => {
     renderMenu();
 
     const status = q(".p-status");
-    const setStatus = (text, kind = "") => { status.textContent = text; status.className = `p-status small ${kind}`; };
+    const setStatus = (text, kind = "", help = null) => {
+        status.textContent = text;
+        status.className = `p-status small ${kind}`;
+        q(".p-help").replaceChildren(...(help ? [help] : []));
+    };
     const fail = (error) => {
         error.hasKey = !!cfg.apiKey;
-        setStatus(formatError(lang, error, def.short), "err");
+        setStatus(formatError(lang, error, def.short), "err", renderHelp(lang, error));
     };
 
     const loadBtn = q(".p-load");
