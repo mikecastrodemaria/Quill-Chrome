@@ -21,6 +21,7 @@ Full specification: [SPECIFICATION.md](SPECIFICATION.md). Firefox version: [Quil
 - Optional local conversation history with search, off by default
 - Providers: **Anthropic (Claude)**, **OpenAI**, **OVHcloud AI Endpoints**, **Ollama** (local), plus any **custom OpenAI-compatible endpoint** (OpenRouter, Mistral, Groq, LM Studio, vLLM...), switchable from the panel header
 - **Several models in the menu**: in the options, tick the models you want for each provider; the menu at the top of Quill then switches provider and model in one click, without leaving the conversation
+- **Agent mode** (off by default, turned on in the options): the model works by itself, step by step. It reads, searches and scrolls your tabs, and can click, fill a text field, choose in a list, load an address or open a tab. Every action is shown first, with the element outlined in the page, and waits for Allow or Refuse; "Always on this site" stops the questions for one site. Password and payment fields are never filled. Its reach: the current tab, the tabs ticked in Pages and the tabs of the "Quill" tab group it opens. A Stop button ends a run, which is cut after 20 rounds. Needs a model that supports tools
 - Interface in English and French
 
 **Work with the page**
@@ -91,6 +92,9 @@ After editing the code, click the ↻ **reload** button on the Quill card in `ch
 | 13 | Right click a picture → **Quill: describe this image** (vision model) | The panel opens and describes that picture |
 | 14 | In the options, add a prompt with "Show in the right-click menu", then type `/` in the message box | The prompt is listed as a command, shown as a button and present in the right-click menu |
 | 16 | In the options, tick two more models for a provider, then open the menu at the top of Quill | The menu lists the three models; picking one changes the model used by the next answer |
+| 17 | In the options, tick "Show the Agent switch", turn Agent on in the side panel and ask "what is on this page?" | The answer shows its steps ("Read the page"); nothing is clicked |
+| 18 | With Agent on, ask it to click a button of the page | The button is outlined in the page and a question offers Allow / Always on this site / Refuse; nothing happens before you answer |
+| 19 | Ask the agent to open an address | After Allow, the tab opens in a tab group named "Quill" |
 | 15 | Turn on the history in the options, chat, reopen the panel, click the clock | Past conversations are listed and searchable; screenshots and images are not kept |
 
 **Debugging:** right click inside the panel → **Inspect** opens its DevTools (Console + Network). The service worker has its own **Inspect views: service worker** link on the extension card.
@@ -121,6 +125,7 @@ Quill-Chrome/
 │   ├── providers.js     provider list, including the custom OpenAI-compatible endpoint
 │   ├── compat.js        exposes `browser` on top of `chrome` for the shared core
 │   ├── page.js          reads and cleans the text of a tab
+│   ├── agent.js         agent mode: tools, actions in the page, the run loop
 │   ├── tabs.js          several pages: window tabs, tab group, shared text budget
 │   ├── capture.js       screenshot of the visible page, cropping
 │   ├── images.js        main images of a page, resized for vision models
@@ -135,7 +140,7 @@ Quill-Chrome/
 └── store/               Chrome Web Store artwork and the scripts that draw it (not packaged)
 ```
 
-`core/API.js` comes from [Quill for Thunderbird](https://github.com/mikecastrodemaria/Quill). `core/API.js`, `providers.js`, `tabs.js`, `capture.js`, `images.js` and `store.js` are **identical** in Quill-Firefox, and the Firefox sidebar is the side panel with `chrome.` replaced by `browser.`: any change there must be applied to both repositories.
+`core/API.js` comes from [Quill for Thunderbird](https://github.com/mikecastrodemaria/Quill). `core/API.js`, `providers.js`, `agent.js`, `tabs.js`, `capture.js`, `images.js` and `store.js` are **identical** in Quill-Firefox, and the Firefox sidebar is the side panel with `chrome.` replaced by `browser.`: any change there must be applied to both repositories.
 
 ## Package
 
