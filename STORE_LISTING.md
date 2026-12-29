@@ -143,8 +143,21 @@ Optional checks: the camera button next to the message box attaches a screenshot
 ## 5. Release notes (0.3.4)
 
 ```
-0.3.4: several models per provider in the menu at the top, to switch model in one click. "Pages" button to ask one question about several open tabs at once (up to 10, each read only when you tick it), with one click to select the tab group of the current page; Summarize and Key points compare the ticked pages and your own prompts can receive them, your own prompts can receive the page images and appear in the right-click menu, "Images" button and right-click entry to describe the pictures of a page, custom OpenAI-compatible endpoint, your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
+0.3.4: keep several models at hand. Tick them in the options, then switch model in one click from the menu at the top, without leaving the conversation.
 ```
+
+French:
+
+```
+0.3.4 : gardez plusieurs modèles sous la main. Cochez-les dans les options, puis changez de modèle en un clic depuis le menu du haut, sans quitter la conversation.
+```
+
+Earlier versions, one line each:
+
+- 0.3.2: "Pages" button to ask one question about several open tabs at once (up to 10, each read only when you tick it), with one click to select the tab group of the current page.
+- 0.2.4: your own prompts can receive the page images and appear in the right-click menu.
+- 0.2.3: "Images" button and right-click entry to describe the pictures of a page.
+- 0.2.x: custom OpenAI-compatible endpoint, your own prompts as buttons and /commands, optional local history with search and Markdown export, page screenshots for vision models, cleaner page text with a token estimate.
 
 Previous (0.1.1): first release, AI chat in the side panel with 4 providers, current-page context, quick actions and context menu.
 
